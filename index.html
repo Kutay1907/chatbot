@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DPP & Wasabi Unified Platform</title>
+    <meta name="description"
+        content="Unified mock platform for Digital Product Passports and Wasabi IoT asset management">
+    <link rel="stylesheet" href="static/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+
+<body>
+    <!-- Header / Toolbar -->
+    <header class="header">
+        <div class="logo">
+            <span class="material-icons logo-icon">bolt</span>
+            DPP & Wasabi Unified Platform
+        </div>
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="wasabi">🏭 WASABI</button>
+            <button class="tab-btn" data-tab="dpp">📋 DPP</button>
+        </nav>
+        <div class="header-right">
+            <select id="header-customer" class="header-customer"></select>
+        </div>
+    </header>
+
+    <div class="main">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <!-- Wasabi Sidebar -->
+            <div id="wasabi-sidebar" class="sidebar-page active">
+                <div class="sidebar-section">
+                    <div class="sidebar-label">Customer</div>
+                    <select id="wasabi-customer-select" class="customer-select"></select>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-label">Search Assets</div>
+                    <input id="wasabi-search" class="search-box" placeholder="e.g. cooling efficiency…"
+                        onkeydown="if(event.key==='Enter')WasabiPage.search()">
+                    <button class="search-btn wasabi-btn" onclick="WasabiPage.search()">🔍 Search</button>
+                </div>
+                <div id="wasabi-search-results" class="search-results"></div>
+            </div>
+            <!-- DPP Sidebar -->
+            <div id="dpp-sidebar" class="sidebar-page">
+                <div class="sidebar-section">
+                    <div class="sidebar-label">Manufacturer</div>
+                    <select id="dpp-customer-select" class="customer-select"></select>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-label">Search DPPs</div>
+                    <input id="dpp-search" class="search-box" placeholder="e.g. lot ID, product…"
+                        onkeydown="if(event.key==='Enter')DppPage.search()">
+                    <button class="search-btn dpp-btn" onclick="DppPage.search()">🔍 Search</button>
+                </div>
+                <div id="dpp-search-results" class="search-results"></div>
+            </div>
+        </aside>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Wasabi Page -->
+            <section id="wasabi-page" class="page active">
+                <div id="wasabi-stats" class="stats-row"></div>
+                <div id="wasabi-content" style="display:flex;gap:1rem;">
+                    <div id="wasabi-tree" style="flex:1;max-height:calc(100vh - 320px);overflow-y:auto;">
+                        <div class="empty-state">Select a customer to view assets</div>
+                    </div>
+                    <div id="wasabi-detail" style="flex:1;">
+                        <div class="empty-state">Select a sensor to view data</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DPP Page -->
+            <section id="dpp-page" class="page">
+                <div id="dpp-stats" class="stats-row"></div>
+                <div id="dpp-table-container">
+                    <div class="empty-state">Select a manufacturer to view DPP records</div>
+                </div>
+                <div id="dpp-passport"></div>
+            </section>
+
+            <!-- AI Chat Section — Unified, always visible on all pages -->
+            <div class="ai-section" style="margin-top:24px;">
+                <div class="ai-header">
+                    <span class="material-icons">chat</span>
+                    <span class="ai-header-title">AI Agent Assistant</span>
+                    <span class="ai-header-badge">Gemini 2.5 Flash · 5 Tools</span>
+                    <button class="new-chat-header-btn" onclick="ChatPanel.newChat()">
+                        <span class="material-icons" style="font-size:16px;">refresh</span> New Chat
+                    </button>
+                </div>
+                <div class="chat-main">
+                    <div id="chat-log" class="chat-log"></div>
+                    <div class="chat-input-area">
+                        <input id="chat-input" class="chat-input"
+                            placeholder="Ask about sensors, data, DPPs… e.g. 'oil temperature in Berlin' or 'find DPP for paint mix'"
+                            autocomplete="off">
+                        <button class="chat-send" onclick="ChatPanel.send()">
+                            <span class="material-icons" style="font-size:20px;">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        DPP & Wasabi Unified Architecture — Stage 1 Mock · Gemini 2.5 Flash Agent · 5000 Assets · ~700 DPP Records
+    </footer>
+
+    <script src="static/shared.js"></script>
+    <script src="static/wasabi.js"></script>
+    <script src="static/dpp.js"></script>
+    <script src="static/chat.js"></script>
+</body>
+
+</html>
